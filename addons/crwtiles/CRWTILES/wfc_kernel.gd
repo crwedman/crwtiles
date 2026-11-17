@@ -62,7 +62,7 @@ func _restore() -> bool:
 	_uncollapsed = previous.pop_back()
 	_cells = previous.pop_back()
 
-	_post_restore(curr_cells.keys())
+	_signal_update(curr_cells)
 
 	return true
 
@@ -81,7 +81,7 @@ func get_all_updates() -> Dictionary:
 	_updates_mutex.unlock()
 	return info
 
-func _post_update(cells):
+func _signal_update(cells):
 	_updates_mutex.lock()
 	for pos in cells:
 		var source = cells[pos]
@@ -99,23 +99,6 @@ func _post_update(cells):
 	else:
 		updates_semaphore.post()
 
-func _post_restore(positions):
-	_updates_mutex.lock()
-	for pos in positions:
-		var source = at(pos)
-		if source == null:
-			_info[pos] = null
-			continue
-
-		var cell = Cell.new(source.tiles)
-		_info[pos] = cell
-	_updates_mutex.unlock()
-
-	if _step_by_step:
-		updates_semaphore.post()
-		resume_semaphore.wait()
-	else:
-		updates_semaphore.post()
 
 var _is_paused = false
 var pause_semaphore = Semaphore.new()
@@ -151,7 +134,7 @@ func update(pos: Vector3i, tiles: Array) -> Cell:
 		cell.entropy = cell.calculate_entropy()
 		_uncollapsed[pos] = true
 
-	_post_update({pos: cell})
+	_signal_update({pos: cell})
 	return cell
 
 func remove(pos):
@@ -388,6 +371,6 @@ func collapse() -> Dictionary:
 			_cells.erase(pos)
 			continue
 
-	_post_update(_cells)
+	_signal_update(_cells)
 
 	return _cells

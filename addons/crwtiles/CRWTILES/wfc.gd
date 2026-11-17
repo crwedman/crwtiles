@@ -17,7 +17,7 @@ var _propagated = {}
 var _root_pos
 var _reachable_stack = []
 var _cap_ends = false
-var _minimum_passage_rule = MinimumPassageRule.new(self )
+var _minimum_passage_rule = MinimumPassageRule.new(self)
 
 func _get_modular_rules() -> Array:
 	if not enforce_minimum_passage_rule:
@@ -188,7 +188,7 @@ func _prune_disconnected_cells() -> int:
 		removed[pos] = null
 
 	if not removed.is_empty():
-		_post_update(removed)
+		_signal_update(removed)
 
 	return removed.size()
 
