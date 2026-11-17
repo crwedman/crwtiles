@@ -25,7 +25,7 @@ func _parse_property(object, type, name, hint_type, hint_string, usage_flags, wi
 		import_button.text = "Import"
 		import_button.pressed.connect(import_scene.bind(object))
 		add_custom_control(import_button)
-
+	return true
 
 func import_scene(tile_atlas: TileAtlasResource):
 	var scene: PackedScene = load(tile_atlas.scene_file)
