@@ -15,6 +15,7 @@ fog_density = 1.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r48bt"]
 
 [sub_resource type="Theme" id="Theme_bqpv4"]
+Label/colors/font_color = Color(0, 0, 0, 1)
 TextEdit/colors/background_color = Color(1, 1, 1, 0)
 TextEdit/colors/font_color = Color(0, 0, 0, 1)
 TextEdit/colors/font_readonly_color = Color(0, 0, 0, 1)
@@ -69,3 +70,12 @@ drag_and_drop_selection_enabled = false
 middle_mouse_paste_enabled = false
 empty_selection_clipboard_enabled = false
 virtual_keyboard_enabled = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2016597330]
+offset_left = 7.0
+offset_top = 210.0
+offset_right = 258.0
+offset_bottom = 233.0
+theme = SubResource("Theme_bqpv4")
+text = "..."
+vertical_alignment = 1

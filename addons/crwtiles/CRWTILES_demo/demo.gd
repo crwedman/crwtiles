@@ -8,8 +8,9 @@ var tile_atlas: TileAtlasResource = load("res://addons/crwtiles/CRWTILES_demo/re
 
 var pause = false
 var cell_nodes = {}
-var final_output
+var final_output = {"success": false, "cells": {}}
 
+@onready var status: Label = $"CanvasLayer/Label"
 @onready var wfc_root = %WFCRoot
 @export var wf: WFC
 var wf_thread: Thread = null
@@ -26,26 +27,34 @@ func _ready():
 
 var is_running = false
 func go():
+	final_output = {"success": false, "cells": {}}
 	wf = WFC.new(tile_atlas, randi())
 	print("Seed: ", wf._seed)
 	for pos in cell_nodes:
 		wfc_root.remove_child(cell_nodes[pos])
 	cell_nodes = {}
 	wf_thread = Thread.new()
-	wf_thread.start(func(): final_output = wf.collapse())
+	wf_thread.start(func():
+		var result = wf.collapse()
+		final_output.success = result.success
+		final_output.cells = result.cells
+	)
 	is_running = true
+	status.text = "Searching..."
 
 func _input(event: InputEvent):
 	if event is InputEventKey:
 		if KEY_SPACE == event.keycode and not event.pressed:
 			if wf.pause_semaphore.try_wait():
 				wf.unpause_semaphore.post()
+				status.text = "Searching..."
 			else:
 				if wf._is_paused:
 					wf._is_paused = false
 					wf.resume_semaphore.post()
 				else:
 					wf._is_paused = true
+					status.text = "Paused"
 		if KEY_R == event.keycode and not event.pressed:
 			if not is_running:
 				go()
@@ -64,7 +73,11 @@ func _process(_delta):
 		elif is_running:
 			is_running = false
 			wf_thread.wait_to_finish()
-			var cells = final_output
+			var cells = final_output.cells
+			if final_output.success:
+				status.text = "Solution found"
+			else:
+				status.text = "No solution found"
 			for pos in cell_nodes:
 				wfc_root.remove_child(cell_nodes[pos])
 			cell_nodes = {}

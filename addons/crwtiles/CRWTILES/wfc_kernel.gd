@@ -373,4 +373,7 @@ func collapse() -> Dictionary:
 
 	_signal_update(_cells)
 
-	return _cells
+	return {
+		"success": success,
+		"cells": _cells
+	}
