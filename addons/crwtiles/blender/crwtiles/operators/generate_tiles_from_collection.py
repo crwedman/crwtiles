@@ -14,7 +14,7 @@ class GenerateTilesFromCollectionOperator(bpy.types.Operator):
     bl_label = "Generate Tiles"
     bl_options = {'REGISTER', 'UNDO'}
 
-    cube_size: bpy.props.FloatVectorProperty(name="Cube Size", default=(2,2,2))
+    #cube_size: bpy.types.FloatVectorAttributeValue#bpy.props.FloatVectorProperty(name="Cube Size", default=(2, 2, 2), subtype='XYZ')
 
     def execute(self, context: bpy.types.Context):
         obj: bpy.types.Object
@@ -22,6 +22,7 @@ class GenerateTilesFromCollectionOperator(bpy.types.Operator):
 
         source_collection: bpy.types.Collection = context.scene.crwtiles.source_collection
         output_collection: bpy.types.Collection = context.scene.crwtiles.output_collection
+        cube_size: bpy.types.Sequence = context.scene.crwtiles.cube_size
         json_text: bpy.types.Text = context.scene.crwtiles.json_text
 
         if None == output_collection:
@@ -37,7 +38,7 @@ class GenerateTilesFromCollectionOperator(bpy.types.Operator):
             context.scene.crwtiles.json_text = json_text
 
         atlas = SocketAtlas()
-        dicer = Dicer(source_collection)
+        dicer = Dicer(source_collection, cube_size)
         dicer.execute(context)
         for tile in dicer.tiles.values():
             atlas.add_tile(tile)

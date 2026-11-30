@@ -16,12 +16,11 @@ class OBJECT_PT_3DTilePanel(bpy.types.Panel):
         layout = self.layout
 
 
-        props = layout.operator(GenerateTilesFromCollectionOperator.bl_idname)
-        layout.prop(context.scene.crwtiles, "source_collection")
-        layout.prop(context.scene.crwtiles, "output_collection")
+        props = context.scene.crwtiles
+        layout.prop(props, "source_collection")
+        layout.prop(props, "output_collection")
         layout.prop(props, "cube_size")
 
-        props = layout.operator(ExportTiles.bl_idname)
         layout.prop(props, "export_file")
 
         obj: bpy.types.Object = context.object

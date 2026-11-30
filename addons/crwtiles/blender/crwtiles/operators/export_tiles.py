@@ -12,9 +12,10 @@ class ExportTiles(bpy.types.Operator):
     bl_idname = "crwtiles.export_tiles"
     bl_label = "Export Tiles"
 
-    export_file: bpy.props.StringProperty(name="Export File", default="tile_library.glb")
+    #export_file: bpy.props.StringProperty(name="Export File", default="tile_library.glb", subtype='FILE_PATH')
 
     def execute(self, context):
+        export_file: bpy.types.StringProperty = context.scene.crwtiles.export_file
         json_text: bpy.types.Text = context.scene.crwtiles.json_text
         output_collection: bpy.types.Collection = context.scene.crwtiles.output_collection
 
@@ -26,8 +27,8 @@ class ExportTiles(bpy.types.Operator):
         export_dir.mkdir(exist_ok=True)
 
         # Export GLB for each object
-        gltf_export_path = export_dir / self.export_file
-        json_export_path = export_dir / (os.path.splitext(self.export_file)[0] + ".json")
+        gltf_export_path = export_dir / export_file
+        json_export_path = export_dir / (os.path.splitext(export_file)[0] + ".json")
 
         if bpy.context.active_object:
             bpy.ops.object.mode_set(mode='OBJECT')
